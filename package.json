@@ -1,0 +1,8 @@
+{
+  "name": "find-bug-challenge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
