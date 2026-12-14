@@ -23,10 +23,32 @@ export interface Alumno {
 export function promedioGrupo(alumnos: Alumno[]): number {
   let total = 0;
   for (const a of alumnos) {
-    total += a.notas.reduce((acc, n) => acc + n);
+    total += a.notas.reduce((acc, n) => acc += n);
   }
+  try {  
   return total / alumnos.length;
+  } catch (e) {
+    throw new Error(`Error : ${e}`);
+  }
 }
+
+let primeroA : Alumno = {
+  nombre: "Pepe",
+  notas: [10, 45 , 86 ,0]
+}
+let primeroB: Alumno = {
+  nombre: "melissa",
+  notas: [56, 87 ,45 ,38]
+}
+
+const Col: Alumno[] = [
+  primeroA,
+  primeroB
+]
+
+console.log(promedioGrupo(Col))
+
+
 
 /*
  * PISTAS (léelas de una en una):
